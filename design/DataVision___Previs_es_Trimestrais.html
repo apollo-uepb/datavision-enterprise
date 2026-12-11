@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataVision — Previsões Trimestrais</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f236a8d31bd8d28c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#0F3D2E',
+        'on-deep-forest-green': '#FFFFFF',
+        'ticker-green': '#14532D',
+        'on-ticker-green': '#FFFFFF',
+        'canvas-bg': '#F5F7F6',
+        'card-surface': '#FFFFFF',
+        'border-subtle': '#E2E8F0',
+        'primary-soft': '#CCFBE5',
+        'on-primary-soft': '#002116',
+        'primary-muted': '#3B6756',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#D97707',
+        'on-warning': '#2A2A2A',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-soft': '#E7F2FF',
+        'on-info-soft': '#003351',
+        'risk-low': '#10B981',
+        'risk-moderate': '#F59E0B',
+        'risk-high': '#EA580C',
+        'risk-critical': '#DC2626',
+        'light-primary': '#0F3D2E',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#14532D',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F5F7F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'sidebar-w': '220px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .region-poly {
+      transition: filter 120ms ease-out, stroke-width 120ms ease-out;
+      cursor: pointer;
+    }
+    .region-poly:hover {
+      filter: brightness(0.94);
+    }
+    .region-poly.is-selected {
+      stroke: #0F3D2E;
+      stroke-width: 3;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas-bg">
+
+    <!-- TOP HEADER BAR (#0F3D2E) -->
+    <header class="bg-deep-forest-green text-on-deep-forest-green px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-lg border-b border-ticker-green shrink-0">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- Brand Logo -->
+        <a href="#panorama" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#14532D"></rect>
+            <path d="M6 18.5C9.5 18.5 11.5 11 15 11C18.5 11 19.5 15.5 22 15.5" stroke="#CCFBE5" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="15" cy="11" r="2.2" fill="#FFFFFF"></circle>
+            <path d="M6 21.5H22" stroke="#6D9A87" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-deep-forest-green tracking-tight">DataVision</span>
+        </a>
+
+        <span class="h-4 w-px bg-primary-muted shrink-0" aria-hidden="true"></span>
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-primary-soft truncate">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-soft">Brasil</span>
+          <span class="material-symbols-outlined text-body-md text-primary-soft" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-deep-forest-green truncate">Cenários &amp; Previsões Trimestrais</span>
+        </nav>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-boletim" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm border border-primary-muted bg-ticker-green text-on-deep-forest-green font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-md">Gerar Boletim Executivo (PDF)</span>
+        </button>
+
+        <!-- Notification Bell with Red Badge -->
+        <div class="relative">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Central de notificações — 7 alertas ativos" class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-ticker-green border border-primary-muted text-on-deep-forest-green transition-colors duration-state-change ease-state-change hover:bg-primary-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          </button>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums border border-deep-forest-green">
+            <span data-design-text-token="label-sm">7</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STOCK-MARKET STYLE NEWS TICKER BAR (#14532D) -->
+    <div class="bg-ticker-green text-on-ticker-green px-gutter-lg py-gutter-xs flex items-center gap-gutter-md border-b border-primary-muted/40 overflow-hidden shrink-0">
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-xs bg-deep-forest-green border border-primary-muted shrink-0">
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Transmissão ao vivo" class="inline-block w-2 h-2 rounded-full bg-risk-low"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-soft uppercase">AO VIVO</span>
+      </div>
+
+      <div class="ticker-wrap flex-1 overflow-hidden">
+        <div class="ticker-track items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-lg whitespace-nowrap pr-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">MODELO PREDITIVO DATAVISION:</strong> Probabilidade de estiagem moderada no Semiárido nos próximos 90 dias
+            </span>
+            <span class="text-primary-soft" aria-hidden="true">•</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              Planejamento hídrico recomendado
+            </span>
+            <span class="text-primary-soft" aria-hidden="true">•</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">CPTEC / INMET:</strong> Convergência de umidade favorece Sul e Sudeste no 1º trimestre de 2027
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-lg whitespace-nowrap pr-gutter-xl" aria-hidden="true">
+            <span class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">MODELO PREDITIVO DATAVISION:</strong> Probabilidade de estiagem moderada no Semiárido nos próximos 90 dias
+            </span>
+            <span class="text-primary-soft">•</span>
+            <span class="font-label text-label-md text-on-ticker-green">
+              Planejamento hídrico recomendado
+            </span>
+            <span class="text-primary-soft">•</span>
+            <span class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">CPTEC / INMET:</strong> Convergência de umidade favorece Sul e Sudeste no 1º trimestre de 2027
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN BODY: LEFT SIDEBAR + 60/40 WORKSPACE -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- LEFT COLLAPSIBLE NAVIGATION SIDEBAR (220px) -->
+      <aside id="sidebar" class="w-sidebar-w shrink-0 bg-card-surface border-r border-border-subtle flex flex-col justify-between p-gutter-md transition-all duration-panel-enter ease-panel-enter">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Navegação</span>
+            <button type="button" id="toggle-sidebar" aria-label="Recolher barra lateral" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_open</span>
+            </button>
+          </div>
+
+          <nav aria-label="Menu principal" class="flex flex-col gap-gutter-xs">
+            <a href="#panorama" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">public</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Panorama Nacional</span>
+            </a>
+            <a href="#drilldown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">map</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Drill-Down Regional</span>
+            </a>
+            <a href="#safra" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">agriculture</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Safra &amp; ZARC</span>
+            </a>
+            <a href="#previsoes" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-deep-forest-green text-on-deep-forest-green font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">partly_cloudy_day</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Previsões</span>
+            </a>
+            <a href="#laboratorio" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Laboratório Estatístico</span>
+            </a>
+            <a href="#alertas" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-md" class="sidebar-label truncate">Central de Alertas</span>
+              </span>
+              <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm px-gutter-xs py-0.5 rounded-full bg-danger-soft text-on-danger-soft tabular-nums">18</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Compact Global Filter Dropdowns at Bottom -->
+        <div class="sidebar-filters border-t border-border-subtle pt-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Filtros Globais</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">tune</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-horizonte" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Horizonte</label>
+            <select id="filter-horizonte" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="90d" selected>Horizonte: Próximos 90 dias</option>
+              <option value="30d">Horizonte: Próximos 30 dias</option>
+              <option value="180d">Horizonte: Próximos 180 dias</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-cultura" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cultura</label>
+            <select id="filter-cultura" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="soja-fruticultura" selected>Cultura: Soja &amp; Fruticultura</option>
+              <option value="milho">Milho 2ª Safra</option>
+              <option value="cafe">Café Arábica</option>
+              <option value="cana">Cana-de-Açúcar</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN TWO-COLUMN WORKSPACE (60% MAP / 40% DRAWER) -->
+      <main class="flex-1 p-gutter-lg grid grid-cols-[3fr_2fr] gap-gutter-lg items-stretch min-w-0">
+
+        <!-- LEFT COLUMN (60%): PREDICTIVE RISK MAP OF BRAZIL (NEXT 3 MONTHS) -->
+        <section class="bg-card-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md relative">
+          <!-- Map Header -->
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mapa Preditivo de Risco Climático &amp; Hídrico</h1>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant shrink-0 whitespace-nowrap">HORIZONTE 90 DIAS</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Projeção trimestral de escassez hídrica e anomalia climática (Dez/2026 – Mar/2027)
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Predictive SVG Map -->
+          <div class="relative flex-1 flex items-center justify-center bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md min-h-96">
+            <svg viewBox="0 0 620 560" class="w-full h-full max-h-[540px]" role="img" aria-label="Mapa preditivo do Brasil para os próximos 90 dias">
+              <defs>
+                <pattern id="pred-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.6"></path>
+                </pattern>
+                <filter id="pred-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"></feDropShadow>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="620" height="560" fill="url(#pred-grid)" rx="8"></rect>
+
+              <!-- 1. NORTE (Green - Low Risk / Regular Rain) -->
+              <path class="region-poly" data-region="Norte" d="M 118,125 L 152,88 L 195,58 L 245,44 L 278,68 L 325,52 L 358,78 L 372,118 L 388,158 L 368,215 L 332,248 L 275,244 L 222,238 L 175,232 L 122,226 L 82,198 L 58,175 L 74,142 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 2. NORDESTE (Coral-Red #F43F5E - High Scarcity Risk) -->
+              <path class="region-poly is-selected" data-region="Nordeste" d="M 372,118 L 428,112 L 478,128 L 538,155 L 554,195 L 542,242 L 502,282 L 468,318 L 432,312 L 418,274 L 392,258 L 368,215 L 388,158 Z" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 3. CENTRO-OESTE (Yellow #F59E0B - Moderate Attention) -->
+              <path class="region-poly" data-region="Centro-Oeste" d="M 222,238 L 275,244 L 332,248 L 368,215 L 392,258 L 398,308 L 362,348 L 338,382 L 294,405 L 268,385 L 252,338 L 224,295 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 4. SUDESTE (Green #34D399 - Low Risk / Stability) -->
+              <path class="region-poly" data-region="Sudeste" d="M 392,258 L 418,274 L 432,312 L 468,318 L 478,365 L 448,402 L 396,422 L 354,412 L 338,382 L 362,348 L 398,308 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 5. SUL (Yellow #F59E0B - Excess Rain Attention) -->
+              <path class="region-poly" data-region="Sul" d="M 294,405 L 338,382 L 354,412 L 382,438 L 365,484 L 325,526 L 285,505 L 268,465 L 282,432 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- JOURNALISTIC FORECAST BADGES -->
+              <!-- Norte -->
+              <g transform="translate(148, 118)" filter="url(#pred-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="154" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"></rect>
+                <circle cx="20" cy="25" r="10" fill="#DCFCE7"></circle>
+                <path d="M16 25L19 28L25 22" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                <text x="38" y="21" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Norte (90d)</text>
+                <text x="38" y="38" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#15803D">Chuvas Regulares (+6%)</text>
+              </g>
+
+              <!-- Nordeste -->
+              <g transform="translate(385, 168)" filter="url(#pred-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="168" height="52" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.5"></rect>
+                <circle cx="20" cy="26" r="10" fill="#FFE4E6"></circle>
+                <text x="20" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#E11D48">!</text>
+                <text x="38" y="21" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Nordeste (90d)</text>
+                <text x="38" y="38" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#E11D48">Estiagem Moderada (-32%)</text>
+              </g>
+
+              <!-- Centro-Oeste -->
+              <g transform="translate(226, 282)" filter="url(#pred-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="158" height="50" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"></rect>
+                <circle cx="20" cy="25" r="10" fill="#FEF3C7"></circle>
+                <circle cx="20" cy="25" r="4.5" fill="#D97706"></circle>
+                <text x="38" y="21" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Centro-Oeste (90d)</text>
+                <text x="38" y="38" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#B45309">Veranico Pontual (-12%)</text>
+              </g>
+
+              <!-- Sudeste -->
+              <g transform="translate(362, 344)" filter="url(#pred-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="154" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"></rect>
+                <circle cx="20" cy="25" r="10" fill="#DCFCE7"></circle>
+                <path d="M16 25L19 28L25 22" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                <text x="38" y="21" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Sudeste (90d)</text>
+                <text x="38" y="38" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#15803D">Estabilidade (+2%)</text>
+              </g>
+
+              <!-- Sul -->
+              <g transform="translate(238, 444)" filter="url(#pred-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="156" height="50" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"></rect>
+                <circle cx="20" cy="25" r="10" fill="#FEF3C7"></circle>
+                <path d="M15 27H25M17 23H23" stroke="#D97706" stroke-width="2" stroke-linecap="round"></path>
+                <text x="38" y="21" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Sul (90d)</text>
+                <text x="38" y="38" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#B45309">Excesso Hídrico (+28%)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Clean Predictive Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-border-subtle">
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Risco Projetado (90 dias):</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-low inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Baixo Risco (Verde)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-moderate inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Atenção (Amarelo)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs inline-block" style="background-color:#F43F5E" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Escassez / Alto Risco (Coral)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ensemble CPTEC/ECMWF</span>
+          </div>
+        </section>
+
+        <!-- RIGHT DRAWER PANEL (40%): TABBED INTELLIGENCE DRAWER -->
+        <section class="bg-card-surface border border-border-subtle rounded-md flex flex-col overflow-hidden">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col flex-1">
+            <!-- 4 Horizontal Tabs (Tab 4 Active) -->
+            <div role="tablist" aria-label="Painéis de inteligência agroclimática" class="flex items-center justify-between gap-gutter-xs border-b border-border-subtle bg-light-surface-container-low px-gutter-md">
+              <button role="tab" id="tab-clima" aria-selected="false" aria-controls="panel-clima" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">1. Clima Iminente</span>
+              </button>
+              <button role="tab" id="tab-seca" aria-selected="false" aria-controls="panel-seca" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">2. Seca/Alagamento</span>
+              </button>
+              <button role="tab" id="tab-safra" aria-selected="false" aria-controls="panel-safra" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">3. Safra Agrícola</span>
+              </button>
+              <button role="tab" id="tab-previsoes" aria-selected="true" aria-controls="panel-previsoes" tabindex="0" class="py-gutter-md px-gutter-xs border-b-2 border-deep-forest-green text-deep-forest-green font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">4. Previsões</span>
+              </button>
+            </div>
+
+            <!-- HIDDEN TAB PANELS 1, 2, 3 -->
+            <div role="tabpanel" id="panel-clima" aria-labelledby="tab-clima" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Clima Iminente</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Precipitação média nacional em 112 mm nos últimos 30 dias.</p>
+              </article>
+            </div>
+            <div role="tabpanel" id="panel-seca" aria-labelledby="tab-seca" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Seca / Alagamento</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Nível médio nacional de reservatórios em 54% (ANA SAR).</p>
+              </article>
+            </div>
+            <div role="tabpanel" id="panel-safra" aria-labelledby="tab-safra" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Safra Agrícola</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Produção agrícola nacional atinge R$ 928,0 bi (IBGE PAM).</p>
+              </article>
+            </div>
+
+            <!-- TAB PANEL 4: PREVISÕES (ACTIVE) -->
+            <div role="tabpanel" id="panel-previsoes" aria-labelledby="tab-previsoes" tabindex="0" class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <!-- 1. 90-Day Rainfall & Reservoir Projection Line Chart with Confidence Interval Shading -->
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Projeção 90 Dias: Chuva &amp; Reservatórios (IC 95%)</h2>
+                  <div class="flex items-center gap-gutter-md shrink-0">
+                    <span class="inline-flex items-center gap-1">
+                      <span class="w-2.5 h-0.5 bg-info inline-block"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Chuva</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <span class="w-2.5 h-0.5 bg-deep-forest-green inline-block"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reserv. (%)</span>
+                    </span>
+                  </div>
+                </header>
+
+                <svg viewBox="0 0 460 142" class="w-full h-36" role="img" aria-label="Gráfico de linha de projeção para 90 dias com intervalo de confiança">
+                  <!-- Gridlines -->
+                  <line x1="36" y1="20" x2="442" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="36" y1="54" x2="442" y2="54" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="36" y1="88" x2="442" y2="88" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="36" y1="118" x2="442" y2="118" stroke="#CBD5E1" stroke-width="1.2"></line>
+
+                  <text x="30" y="24" text-anchor="end" font-family="Source Code Pro, monospace" font-size="9" fill="#475569">100%</text>
+                  <text x="30" y="58" text-anchor="end" font-family="Source Code Pro, monospace" font-size="9" fill="#475569">60%</text>
+                  <text x="30" y="92" text-anchor="end" font-family="Source Code Pro, monospace" font-size="9" fill="#475569">30%</text>
+
+                  <!-- Confidence Interval Shading: Rainfall -->
+                  <polygon points="48,54 176,66 306,82 432,90 432,112 306,104 176,84 48,64" fill="#BAE6FD" opacity="0.45"></polygon>
+                  <!-- Confidence Interval Shading: Reservoir -->
+                  <polygon points="48,62 176,68 306,74 432,78 432,96 306,90 176,80 48,70" fill="#A7F3D0" opacity="0.45"></polygon>
+
+                  <!-- Line 1: Rainfall Projection (Sky Blue) -->
+                  <polyline points="48,59 176,75 306,93 432,101" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <circle cx="48" cy="59" r="3.5" fill="#0284C7"></circle>
+                  <circle cx="176" cy="75" r="3.5" fill="#0284C7"></circle>
+                  <circle cx="306" cy="93" r="3.5" fill="#0284C7"></circle>
+                  <circle cx="432" cy="101" r="3.5" fill="#0284C7"></circle>
+
+                  <!-- Line 2: Reservoir Projection (Deep Forest Green) -->
+                  <polyline points="48,66 176,74 306,82 432,87" fill="none" stroke="#0F3D2E" stroke-width="2.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <circle cx="48" cy="66" r="3.5" fill="#0F3D2E"></circle>
+                  <circle cx="176" cy="74" r="3.5" fill="#0F3D2E"></circle>
+                  <circle cx="306" cy="82" r="3.5" fill="#0F3D2E"></circle>
+                  <circle cx="432" cy="87" r="3.5" fill="#0F3D2E"></circle>
+
+                  <!-- X-Axis Labels -->
+                  <text x="48" y="133" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="10" font-weight="700" fill="#475569">Hoje</text>
+                  <text x="176" y="133" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="10" font-weight="700" fill="#475569">+30 dias</text>
+                  <text x="306" y="133" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="10" font-weight="700" fill="#475569">+60 dias</text>
+                  <text x="432" y="133" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="10" font-weight="700" fill="#475569">+90 dias</text>
+                </svg>
+              </article>
+
+              <!-- 2. Structured Risk Summary Table (Top Municipalities at Risk) -->
+              <article class="bg-card-surface border border-border-subtle rounded-md overflow-hidden">
+                <header class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-border-subtle flex items-center justify-between">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Municípios Prioritários em Risco (90d)</h3>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Top 4</span>
+                </header>
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-light-surface-container-low">
+                      <th data-design-text-token="label-sm" class="py-gutter-xs px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Município</th>
+                      <th data-design-text-token="label-sm" class="py-gutter-xs px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Risco Hídrico</th>
+                      <th data-design-text-token="label-sm" class="py-gutter-xs px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Impacto Estimado na Safra</th>
+                      <th data-design-text-token="label-sm" class="py-gutter-xs px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Ação Preventiva</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle">
+                    <tr>
+                      <td data-design-text-token="label-sm" class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface">Sousa (PB)</td>
+                      <td class="py-gutter-sm px-gutter-sm">
+                        <span data-design-text-token="label-sm" class="inline-block px-gutter-xs py-0.5 rounded-xs bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums">Crítico (86%)</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums">-22% Milho</td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface-variant">Revezamento hídrico</td>
+                    </tr>
+                    <tr>
+                      <td data-design-text-token="label-sm" class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface">Petrolina (PE)</td>
+                      <td class="py-gutter-sm px-gutter-sm">
+                        <span data-design-text-token="label-sm" class="inline-block px-gutter-xs py-0.5 rounded-xs bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums">Alto (78%)</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums">-14% Fruticultura</td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface-variant">Irrigação noturna</td>
+                    </tr>
+                    <tr>
+                      <td data-design-text-token="label-sm" class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface">Juazeiro (BA)</td>
+                      <td class="py-gutter-sm px-gutter-sm">
+                        <span data-design-text-token="label-sm" class="inline-block px-gutter-xs py-0.5 rounded-xs bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums">Alto (74%)</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums">-11% Manga/Uva</td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface-variant">Gotejamento 100%</td>
+                    </tr>
+                    <tr>
+                      <td data-design-text-token="label-sm" class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface">Sorriso (MT)</td>
+                      <td class="py-gutter-sm px-gutter-sm">
+                        <span data-design-text-token="label-sm" class="inline-block px-gutter-xs py-0.5 rounded-xs bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums">Moderado (48%)</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums">-5% Soja</td>
+                      <td data-design-text-token="body-sm" class="py-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface-variant">Antecipar plantio</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+
+              <!-- 3. Executive Callout Box -->
+              <aside class="bg-primary-soft border border-deep-forest-green rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-primary-soft shrink-0 mt-0.5" aria-hidden="true">tips_and_updates</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-primary-soft">Recomendação Executiva: Irrigação &amp; Janela ZARC</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-soft text-pretty">
+                    Priorizar irrigação localizada noturna nos polos de fruticultura do Semiárido (redução de até 18% na evapotranspiração) e antecipar em 10 dias o plantio de soja nas áreas de risco moderado do Centro-Oeste.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT (Tabs, Map Region Selection, Sidebar Collapse) -->
+  <script>
+    (function () {
+      // 1. Horizontal Tabs
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-deep-forest-green', 'text-deep-forest-green');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          tab.classList.add('border-deep-forest-green', 'text-deep-forest-green');
+          const targetPanel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (targetPanel) targetPanel.removeAttribute('hidden');
+        });
+      });
+
+      // 2. Map Region Selection
+      const polys = document.querySelectorAll('.region-poly');
+      polys.forEach((poly) => {
+        poly.addEventListener('click', () => {
+          polys.forEach((p) => p.classList.remove('is-selected'));
+          poly.classList.add('is-selected');
+        });
+      });
+
+      // 3. Collapsible Sidebar
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggle-sidebar');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+      const sidebarFilters = document.querySelector('.sidebar-filters');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-sidebar-w');
+            sidebar.classList.add('w-16');
+            sidebarLabels.forEach((el) => el.setAttribute('hidden', ''));
+            if (sidebarFilters) sidebarFilters.setAttribute('hidden', '');
+          } else {
+            sidebar.classList.remove('w-16');
+            sidebar.classList.add('w-sidebar-w');
+            sidebarLabels.forEach((el) => el.removeAttribute('hidden'));
+            if (sidebarFilters) sidebarFilters.removeAttribute('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,820 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataVision — Panorama Nacional</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f236a8d31bd8d28c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#0F3D2E',
+        'on-deep-forest-green': '#FFFFFF',
+        'ticker-green': '#14532D',
+        'on-ticker-green': '#FFFFFF',
+        'canvas-bg': '#F5F7F6',
+        'card-surface': '#FFFFFF',
+        'border-subtle': '#E2E8F0',
+        'primary-soft': '#CCFBE5',
+        'on-primary-soft': '#002116',
+        'primary-muted': '#3B6756',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#D97707',
+        'on-warning': '#2A2A2A',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-soft': '#E7F2FF',
+        'on-info-soft': '#003351',
+        'risk-low': '#10B981',
+        'risk-moderate': '#F59E0B',
+        'risk-high': '#EA580C',
+        'risk-critical': '#DC2626',
+        'light-primary': '#0F3D2E',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#14532D',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F5F7F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'sidebar-w': '220px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .region-poly {
+      transition: opacity 120ms ease-out, filter 120ms ease-out;
+      cursor: pointer;
+    }
+    .region-poly:hover {
+      filter: brightness(0.94);
+    }
+    .region-poly.is-selected {
+      stroke: #0F3D2E;
+      stroke-width: 3;
+      filter: brightness(0.95);
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas-bg">
+
+    <!-- TOP HEADER BAR (#0F3D2E) -->
+    <header class="bg-deep-forest-green text-on-deep-forest-green px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-lg border-b border-ticker-green shrink-0">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- Brand Logo -->
+        <a href="#panorama" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#14532D"></rect>
+            <path d="M6 18.5C9.5 18.5 11.5 11 15 11C18.5 11 19.5 15.5 22 15.5" stroke="#CCFBE5" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="15" cy="11" r="2.2" fill="#FFFFFF"></circle>
+            <path d="M6 21.5H22" stroke="#6D9A87" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-deep-forest-green tracking-tight">DataVision</span>
+        </a>
+
+        <span class="h-4 w-px bg-primary-muted shrink-0" aria-hidden="true"></span>
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-primary-soft">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-soft">Brasil</span>
+          <span class="material-symbols-outlined text-body-md text-primary-soft" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-deep-forest-green">Panorama Nacional</span>
+        </nav>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-boletim" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm border border-primary-muted bg-ticker-green text-on-deep-forest-green font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-md">Gerar Boletim Executivo (PDF)</span>
+        </button>
+
+        <!-- Notification Bell with Red Badge -->
+        <div class="relative">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Central de notificações — 7 alertas ativos" class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-ticker-green border border-primary-muted text-on-deep-forest-green transition-colors duration-state-change ease-state-change hover:bg-primary-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-deep-forest-green">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          </button>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums border border-deep-forest-green">
+            <span data-design-text-token="label-sm">7</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STOCK-MARKET STYLE NEWS TICKER BAR (#14532D) -->
+    <div class="bg-ticker-green text-on-ticker-green px-gutter-lg py-gutter-xs flex items-center gap-gutter-md border-b border-primary-muted/40 overflow-hidden shrink-0">
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-xs bg-deep-forest-green border border-primary-muted shrink-0">
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Transmissão ao vivo" class="inline-block w-2 h-2 rounded-full bg-risk-low"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-soft uppercase">AO VIVO</span>
+      </div>
+
+      <div class="ticker-wrap flex-1 overflow-hidden">
+        <div class="ticker-track items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-lg whitespace-nowrap pr-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">BOLETIM EL NIÑO 2026/2027:</strong> Prejuízos de R$ 3,6 bi no Nordeste (CNM)
+            </span>
+            <span class="text-primary-soft" aria-hidden="true">•</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">ANA SAR:</strong> Nível médio de reservatórios em 54%
+            </span>
+            <span class="text-primary-soft" aria-hidden="true">•</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">IBGE PAM:</strong> Produção agrícola nacional atinge R$ 928,0 bi
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-lg whitespace-nowrap pr-gutter-xl" aria-hidden="true">
+            <span class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">BOLETIM EL NIÑO 2026/2027:</strong> Prejuízos de R$ 3,6 bi no Nordeste (CNM)
+            </span>
+            <span class="text-primary-soft">•</span>
+            <span class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">ANA SAR:</strong> Nível médio de reservatórios em 54%
+            </span>
+            <span class="text-primary-soft">•</span>
+            <span class="font-label text-label-md text-on-ticker-green">
+              <strong class="text-primary-soft">IBGE PAM:</strong> Produção agrícola nacional atinge R$ 928,0 bi
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN BODY: LEFT SIDEBAR + 60/40 WORKSPACE -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- LEFT COLLAPSIBLE NAVIGATION SIDEBAR (220px) -->
+      <aside id="sidebar" class="w-sidebar-w shrink-0 bg-card-surface border-r border-border-subtle flex flex-col justify-between p-gutter-md transition-all duration-panel-enter ease-panel-enter">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Navegação</span>
+            <button type="button" id="toggle-sidebar" aria-label="Recolher barra lateral" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_open</span>
+            </button>
+          </div>
+
+          <nav aria-label="Menu principal" class="flex flex-col gap-gutter-xs">
+            <a href="#panorama" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-deep-forest-green text-on-deep-forest-green font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">public</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Panorama Nacional</span>
+            </a>
+            <a href="#drilldown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">map</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Drill-Down Regional</span>
+            </a>
+            <a href="#safra" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">agriculture</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Safra &amp; ZARC</span>
+            </a>
+            <a href="#previsoes" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">partly_cloudy_day</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Previsões</span>
+            </a>
+            <a href="#laboratorio" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label truncate">Laboratório Estatístico</span>
+            </a>
+            <a href="#alertas" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-md" class="sidebar-label truncate">Central de Alertas</span>
+              </span>
+              <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm px-gutter-xs py-0.5 rounded-full bg-danger-soft text-on-danger-soft tabular-nums">18</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Compact Global Filter Dropdowns at Bottom -->
+        <div class="sidebar-filters border-t border-border-subtle pt-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Filtros Globais</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">tune</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-macro" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Macrorregião</label>
+            <select id="filter-macro" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="todas">Todas (5 regiões)</option>
+              <option value="norte">Norte</option>
+              <option value="nordeste">Nordeste</option>
+              <option value="centro-oeste">Centro-Oeste</option>
+              <option value="sudeste">Sudeste</option>
+              <option value="sul">Sul</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-estado" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Estado</label>
+            <select id="filter-estado" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="todos">Todos (27 UF)</option>
+              <option value="MT">Mato Grosso (MT)</option>
+              <option value="PR">Paraná (PR)</option>
+              <option value="BA">Bahia (BA)</option>
+              <option value="RS">Rio Grande do Sul (RS)</option>
+              <option value="MG">Minas Gerais (MG)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-cultura" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cultura</label>
+            <select id="filter-cultura" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="todas">Todas as Culturas</option>
+              <option value="soja">Soja</option>
+              <option value="milho">Milho 2ª Safra</option>
+              <option value="cafe">Café Arábica</option>
+              <option value="cana">Cana-de-Açúcar</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-periodo" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Período</label>
+            <select id="filter-periodo" class="w-full rounded-sm border border-border-subtle bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-deep-forest-green focus:ring-deep-forest-green">
+              <option value="2026">Período: 2026</option>
+              <option value="2026-q4">4º Trimestre 2026</option>
+              <option value="30d">Últimos 30 dias</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN TWO-COLUMN WORKSPACE (60% MAP / 40% DRAWER) -->
+      <main class="flex-1 p-gutter-lg grid grid-cols-[3fr_2fr] gap-gutter-lg items-stretch min-w-0">
+
+        <!-- LEFT COLUMN (60%): INTERACTIVE CHOROPLETH MAP OF BRAZIL -->
+        <section class="bg-card-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md relative">
+          <!-- Map Header -->
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mapa de Risco Climático &amp; Hidrológico</h1>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant shrink-0 whitespace-nowrap">INMET / INPE</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Monitoramento executivo das 5 macrorregiões brasileiras • Clique em uma região para detalhar
+              </p>
+            </div>
+
+            <!-- Selected Region Pill -->
+            <div id="selected-region-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft border border-border-subtle shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+              <span data-design-text-token="label-md" id="selected-region-label" class="font-label text-label-md">Brasil (Todas)</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Map Container -->
+          <div class="relative flex-1 flex items-center justify-center bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md min-h-96">
+            <svg viewBox="0 0 620 560" class="w-full h-full max-h-[540px]" role="img" aria-label="Mapa coroplético do Brasil dividido em 5 macrorregiões">
+              <!-- Subtle Ocean / Grid Backdrop -->
+              <defs>
+                <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.6"></path>
+                </pattern>
+                <filter id="badge-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"></feDropShadow>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="620" height="560" fill="url(#map-grid)" rx="8"></rect>
+
+              <!-- 1. NORTE (Low Risk / Regular Rain - #10B981) -->
+              <path id="poly-norte" data-region="Norte" class="region-poly" d="M 118,125 L 152,88 L 195,58 L 245,44 L 278,68 L 325,52 L 358,78 L 372,118 L 388,158 L 368,215 L 332,248 L 275,244 L 222,238 L 175,232 L 122,226 L 82,198 L 58,175 L 74,142 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 2. NORDESTE (Critical Drought - #DC2626) -->
+              <path id="poly-nordeste" data-region="Nordeste" class="region-poly" d="M 372,118 L 428,112 L 478,128 L 538,155 L 554,195 L 542,242 L 502,282 L 468,318 L 432,312 L 418,274 L 392,258 L 368,215 L 388,158 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 3. CENTRO-OESTE (Moderate Attention - #F59E0B) -->
+              <path id="poly-centro-oeste" data-region="Centro-Oeste" class="region-poly" d="M 222,238 L 275,244 L 332,248 L 368,215 L 392,258 L 398,308 L 362,348 L 338,382 L 294,405 L 268,385 L 252,338 L 224,295 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 4. SUDESTE (Normal / Mild Rain - #10B981) -->
+              <path id="poly-sudeste" data-region="Sudeste" class="region-poly" d="M 392,258 L 418,274 L 432,312 L 468,318 L 478,365 L 448,402 L 396,422 L 354,412 L 338,382 L 362,348 L 398,308 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- 5. SUL (High Risk / Excess Rain - #EA580C) -->
+              <path id="poly-sul" data-region="Sul" class="region-poly" d="M 294,405 L 338,382 L 354,412 L 382,438 L 365,484 L 325,526 L 285,505 L 268,465 L 282,432 Z" fill="#EA580C" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+
+              <!-- FLOATING TV-WEATHER ICONS & METRIC BADGES -->
+
+              <!-- Badge: NORTE -->
+              <g transform="translate(155, 118)" filter="url(#badge-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="138" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"></rect>
+                <!-- Rain Cloud Icon -->
+                <g transform="translate(10, 12)">
+                  <path d="M8 18C5.2 18 3 15.8 3 13C3 10.5 4.8 8.4 7.2 8.1C8.1 5.2 10.8 3 14 3C17.9 3 21 6.1 21 10C21 10.2 21 10.4 20.9 10.6C22.7 11.2 24 12.9 24 14.9C24 17.2 22.1 19 19.8 19H8Z" fill="#0284C7"></path>
+                  <line x1="9" y1="22" x2="7.5" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="14" y1="22" x2="12.5" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="19" y1="22" x2="17.5" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                </g>
+                <text x="42" y="21" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Norte</text>
+                <text x="42" y="39" font-family="PT Sans, sans-serif" font-size="12" font-weight="700" fill="#475569">198 mm • 28,1°C</text>
+              </g>
+
+              <!-- Badge: NORDESTE -->
+              <g transform="translate(392, 168)" filter="url(#badge-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="148" height="54" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"></rect>
+                <!-- Drought Alert / Sun Warning Icon -->
+                <g transform="translate(10, 13)">
+                  <circle cx="13" cy="13" r="6" fill="#DC2626"></circle>
+                  <line x1="13" y1="2" x2="13" y2="4.5" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="13" y1="21.5" x2="13" y2="24" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="2" y1="13" x2="4.5" y2="13" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="21.5" y1="13" x2="24" y2="13" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="5.2" y1="5.2" x2="7" y2="7" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="19" y1="19" x2="20.8" y2="20.8" stroke="#DC2626" stroke-width="2" stroke-linecap="round"></line>
+                  <text x="13" y="16.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">!</text>
+                </g>
+                <text x="42" y="21" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Nordeste</text>
+                <text x="42" y="39" font-family="PT Sans, sans-serif" font-size="12" font-weight="700" fill="#DC2626">38 mm • 31,2°C</text>
+              </g>
+
+              <!-- Badge: CENTRO-OESTE -->
+              <g transform="translate(232, 282)" filter="url(#badge-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="148" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"></rect>
+                <!-- Sun Icon -->
+                <g transform="translate(10, 12)">
+                  <circle cx="13" cy="13" r="6" fill="#F59E0B"></circle>
+                  <line x1="13" y1="2" x2="13" y2="4.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="13" y1="21.5" x2="13" y2="24" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="2" y1="13" x2="4.5" y2="13" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="21.5" y1="13" x2="24" y2="13" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="5.2" y1="5.2" x2="7" y2="7" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="19" y1="19" x2="20.8" y2="20.8" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"></line>
+                </g>
+                <text x="42" y="21" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Centro-Oeste</text>
+                <text x="42" y="39" font-family="PT Sans, sans-serif" font-size="12" font-weight="700" fill="#475569">142 mm • 28,9°C</text>
+              </g>
+
+              <!-- Badge: SUDESTE -->
+              <g transform="translate(362, 344)" filter="url(#badge-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="142" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"></rect>
+                <!-- Partly Cloudy Icon -->
+                <g transform="translate(10, 12)">
+                  <circle cx="17" cy="9" r="4.5" fill="#F59E0B"></circle>
+                  <path d="M7 19C4.8 19 3 17.2 3 15C3 13 4.5 11.3 6.5 11.1C7.2 8.7 9.4 7 12 7C15.1 7 17.6 9.5 17.6 12.6C17.6 12.8 17.6 13 17.5 13.1C19 13.6 20 15 20 16.6C20 18.5 18.5 20 16.6 20H7Z" fill="#0284C7"></path>
+                </g>
+                <text x="42" y="21" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Sudeste</text>
+                <text x="42" y="39" font-family="PT Sans, sans-serif" font-size="12" font-weight="700" fill="#475569">126 mm • 25,6°C</text>
+              </g>
+
+              <!-- Badge: SUL -->
+              <g transform="translate(245, 444)" filter="url(#badge-shadow)" class="pointer-events-none">
+                <rect x="0" y="0" width="140" height="52" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"></rect>
+                <!-- Heavy Rain Cloud Icon -->
+                <g transform="translate(10, 12)">
+                  <path d="M8 17C5.2 17 3 14.8 3 12C3 9.5 4.8 7.4 7.2 7.1C8.1 4.2 10.8 2 14 2C17.9 2 21 5.1 21 9C21 9.2 21 9.4 20.9 9.6C22.7 10.2 24 11.9 24 13.9C24 16.2 22.1 18 19.8 18H8Z" fill="#EA580C"></path>
+                  <line x1="9" y1="21" x2="7" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="14" y1="21" x2="12" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                  <line x1="19" y1="21" x2="17" y2="25" stroke="#0284C7" stroke-width="2" stroke-linecap="round"></line>
+                </g>
+                <text x="42" y="21" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Sul</text>
+                <text x="42" y="39" font-family="PT Sans, sans-serif" font-size="12" font-weight="700" fill="#EA580C">168 mm • 22,4°C</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Clean Color Legend for Climatic Risk -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-border-subtle">
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Legenda de Risco Climático:</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-low inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Baixo (Normal)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-moderate inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Moderado (Atenção)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-high inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alto (Alerta)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-xs bg-risk-critical inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Crítico (Estiagem)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Atualizado: 11/12/2026</span>
+          </div>
+        </section>
+
+        <!-- RIGHT DRAWER PANEL (40%): TABBED INTELLIGENCE DRAWER -->
+        <section class="bg-card-surface border border-border-subtle rounded-md flex flex-col overflow-hidden">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col flex-1">
+            <!-- 4 Horizontal Tabs -->
+            <div role="tablist" aria-label="Painéis de inteligência agroclimática" class="flex items-center justify-between gap-gutter-xs border-b border-border-subtle bg-light-surface-container-low px-gutter-md">
+              <button role="tab" id="tab-clima" aria-selected="true" aria-controls="panel-clima" tabindex="0" class="py-gutter-md px-gutter-xs border-b-2 border-deep-forest-green text-deep-forest-green font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">1. Clima Iminente</span>
+              </button>
+              <button role="tab" id="tab-seca" aria-selected="false" aria-controls="panel-seca" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">2. Seca/Alagamento</span>
+              </button>
+              <button role="tab" id="tab-safra" aria-selected="false" aria-controls="panel-safra" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">3. Safra Agrícola</span>
+              </button>
+              <button role="tab" id="tab-previsoes" aria-selected="false" aria-controls="panel-previsoes" tabindex="-1" class="py-gutter-md px-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-sm">4. Previsões</span>
+              </button>
+            </div>
+
+            <!-- TAB PANEL 1: CLIMA IMINENTE (ACTIVE) -->
+            <div role="tabpanel" id="panel-clima" aria-labelledby="tab-clima" tabindex="0" class="p-gutter-lg flex flex-col gap-gutter-lg flex-1 justify-between">
+              <!-- 3 KPI Summary Cards -->
+              <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+                <!-- KPI 1: Precipitação Média -->
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                  <header class="flex items-center justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Precipitação Média</h3>
+                    <span class="material-symbols-outlined text-body-md text-info" aria-hidden="true">water_drop</span>
+                  </header>
+                  <div>
+                    <p id="kpi-precip" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">112 mm</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Média nacional (30d)</p>
+                  </div>
+                </article>
+
+                <!-- KPI 2: Temp. Média -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                  <header class="flex items-center justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Temp. Média</h3>
+                    <span class="material-symbols-outlined text-body-md text-warning" aria-hidden="true">thermostat</span>
+                  </header>
+                  <div>
+                    <p id="kpi-temp" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">27,4°C</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">+1,2°C vs. histórica</p>
+                  </div>
+                </article>
+
+                <!-- KPI 3: Municípios em Alerta -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                  <header class="flex items-center justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Municípios em Alerta</h3>
+                    <span class="material-symbols-outlined text-body-md text-danger" aria-hidden="true">warning</span>
+                  </header>
+                  <div>
+                    <p id="kpi-alertas" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">418</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CEMADEN / Defesa Civil</p>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Vertical Bar Chart: Rainfall by Macroregion (INMET/INPE) -->
+              <article class="bg-card-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Precipitação por Macrorregião (mm)</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Acumulado médio mensal comparado à média nacional (112 mm)</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant shrink-0">INMET/INPE</span>
+                </header>
+
+                <div class="w-full">
+                  <svg viewBox="0 0 460 195" class="w-full h-44" role="img" aria-label="Gráfico de barras verticais comparando precipitação entre macrorregiões brasileiras">
+                    <!-- Horizontal Gridlines -->
+                    <line x1="36" y1="20" x2="445" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+                    <line x1="36" y1="55" x2="445" y2="55" stroke="#E2E8F0" stroke-width="1"></line>
+                    <line x1="36" y1="90" x2="445" y2="90" stroke="#E2E8F0" stroke-width="1"></line>
+                    <line x1="36" y1="125" x2="445" y2="125" stroke="#E2E8F0" stroke-width="1"></line>
+                    <line x1="36" y1="160" x2="445" y2="160" stroke="#CBD5E1" stroke-width="1.2"></line>
+
+                    <!-- Y Axis Labels (0 to 200mm -> 140px height, 0.7px per mm) -->
+                    <text x="30" y="24" text-anchor="end" font-family="Source Code Pro, monospace" font-size="10" fill="#475569">200</text>
+                    <text x="30" y="59" text-anchor="end" font-family="Source Code Pro, monospace" font-size="10" fill="#475569">150</text>
+                    <text x="30" y="94" text-anchor="end" font-family="Source Code Pro, monospace" font-size="10" fill="#475569">100</text>
+                    <text x="30" y="129" text-anchor="end" font-family="Source Code Pro, monospace" font-size="10" fill="#475569">50</text>
+                    <text x="30" y="164" text-anchor="end" font-family="Source Code Pro, monospace" font-size="10" fill="#475569">0</text>
+
+                    <!-- National Average Reference Line (112mm -> y = 160 - 112*0.7 = 81.6) -->
+                    <line x1="36" y1="81.6" x2="445" y2="81.6" stroke="#0F3D2E" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                    <text x="443" y="77" text-anchor="end" font-family="PT Sans, sans-serif" font-size="10" font-weight="700" fill="#0F3D2E">Média: 112 mm</text>
+
+                    <!-- Bar 1: Norte (198mm -> h=138.6, y=21.4) -->
+                    <rect x="58" y="21.4" width="46" height="138.6" rx="4" fill="#0F3D2E"></rect>
+                    <text x="81" y="15" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#0F172A">198</text>
+                    <text x="81" y="178" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#475569">Norte</text>
+
+                    <!-- Bar 2: Sul (168mm -> h=117.6, y=42.4) -->
+                    <rect x="138" y="42.4" width="46" height="117.6" rx="4" fill="#EA580C"></rect>
+                    <text x="161" y="36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#0F172A">168</text>
+                    <text x="161" y="178" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#475569">Sul</text>
+
+                    <!-- Bar 3: Centro-Oeste (142mm -> h=99.4, y=60.6) -->
+                    <rect x="218" y="60.6" width="46" height="99.4" rx="4" fill="#0284C7"></rect>
+                    <text x="241" y="54" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#0F172A">142</text>
+                    <text x="241" y="178" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#475569">C-Oeste</text>
+
+                    <!-- Bar 4: Sudeste (126mm -> h=88.2, y=71.8) -->
+                    <rect x="298" y="71.8" width="46" height="88.2" rx="4" fill="#10B981"></rect>
+                    <text x="321" y="65" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#0F172A">126</text>
+                    <text x="321" y="178" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#475569">Sudeste</text>
+
+                    <!-- Bar 5: Nordeste (38mm -> h=26.6, y=133.4) -->
+                    <rect x="378" y="133.4" width="46" height="26.6" rx="4" fill="#DC2626"></rect>
+                    <text x="401" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#DC2626">38</text>
+                    <text x="401" y="178" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="11" font-weight="700" fill="#475569">Nordeste</text>
+                  </svg>
+                </div>
+              </article>
+
+              <!-- Donut Chart: Distribution of Climatic Alert Levels -->
+              <article class="bg-card-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Distribuição dos Níveis de Alerta Climático</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">418 municípios sob monitoramento ativo</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant shrink-0">CEMADEN</span>
+                </header>
+
+                <div class="flex items-center gap-gutter-lg">
+                  <!-- SVG Donut Chart (Circumference = 2 * pi * 54 = 339.292) -->
+                  <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 140 140" class="w-32 h-32 -rotate-90" role="img" aria-label="Gráfico de rosca com distribuição dos níveis de alerta">
+                      <circle cx="70" cy="70" r="54" fill="none" stroke="#F1F5F9" stroke-width="18"></circle>
+                      <!-- Crítico: 34% -> 115.36 -->
+                      <circle cx="70" cy="70" r="54" fill="none" stroke="#DC2626" stroke-width="18" stroke-dasharray="115.36 339.29" stroke-dashoffset="0"></circle>
+                      <!-- Alto: 28% -> 95.00 -->
+                      <circle cx="70" cy="70" r="54" fill="none" stroke="#EA580C" stroke-width="18" stroke-dasharray="95.00 339.29" stroke-dashoffset="-115.36"></circle>
+                      <!-- Moderado: 25% -> 84.82 -->
+                      <circle cx="70" cy="70" r="54" fill="none" stroke="#F59E0B" stroke-width="18" stroke-dasharray="84.82 339.29" stroke-dashoffset="-210.36"></circle>
+                      <!-- Baixo: 13% -> 44.11 -->
+                      <circle cx="70" cy="70" r="54" fill="none" stroke="#10B981" stroke-width="18" stroke-dasharray="44.11 339.29" stroke-dashoffset="-295.18"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                      <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">418</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Municípios</span>
+                    </div>
+                  </div>
+
+                  <!-- Donut Legend -->
+                  <div class="flex-1 flex flex-col gap-gutter-sm min-w-0">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-sm min-w-0">
+                        <span class="w-3 h-3 rounded-xs bg-risk-critical shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Crítico (Emergência)</span>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums whitespace-nowrap shrink-0">142 (34%)</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-sm min-w-0">
+                        <span class="w-3 h-3 rounded-xs bg-risk-high shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Alto (Alerta)</span>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums whitespace-nowrap shrink-0">118 (28%)</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-sm min-w-0">
+                        <span class="w-3 h-3 rounded-xs bg-risk-moderate shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Moderado (Atenção)</span>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums whitespace-nowrap shrink-0">104 (25%)</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-sm min-w-0">
+                        <span class="w-3 h-3 rounded-xs bg-risk-low shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Baixo (Monitorado)</span>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums whitespace-nowrap shrink-0">54 (13%)</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- TAB PANEL 2: SECA/ALAGAMENTO (HIDDEN BY DEFAULT) -->
+            <div role="tabpanel" id="panel-seca" aria-labelledby="tab-seca" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <article class="bg-danger-soft border border-border-subtle rounded-md p-gutter-md">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-danger-soft">Déficit Hídrico Severo</h3>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-danger-soft tabular-nums">184 municípios</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-danger-soft">Semiárido Nordestino • ANA SAR: 31%</p>
+                </article>
+                <article class="bg-warning-soft border border-border-subtle rounded-md p-gutter-md">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-warning-soft">Risco de Alagamento</h3>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-warning-soft tabular-nums">62 municípios</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-soft">Bacia do Uruguai e Jacuí (RS/SC)</p>
+                </article>
+              </div>
+              <article class="bg-card-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Nível dos Reservatórios (ANA SAR)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Média nacional de armazenamento em 54%, com atenção redobrada para o Sistema Equivale do São Francisco.</p>
+              </article>
+            </div>
+
+            <!-- TAB PANEL 3: SAFRA AGRÍCOLA (HIDDEN BY DEFAULT) -->
+            <div role="tabpanel" id="panel-safra" aria-labelledby="tab-safra" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Valor Bruto da Produção (IBGE PAM)</h3>
+                <p data-design-text-token="display-lg" class="font-display text-display-lg text-deep-forest-green tabular-nums">R$ 928,0 bi</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Soja (38%), Milho 2ª Safra (19%), Cana-de-Açúcar (14%)</p>
+              </article>
+            </div>
+
+            <!-- TAB PANEL 4: PREVISÕES (HIDDEN BY DEFAULT) -->
+            <div role="tabpanel" id="panel-previsoes" aria-labelledby="tab-previsoes" tabindex="0" hidden class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+              <article class="bg-light-surface-container-low border border-border-subtle rounded-md p-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tendência Climática 2026/2027</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Modelos CPTEC/INPE indicam persistência de anomalia positiva de TSM no Pacífico Equatorial, mantendo chuvas acima da média no Sul e déficit no Norte/Nordeste.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT (Tabs, Map Region Selection, Sidebar Collapse) -->
+  <script>
+    (function () {
+      // 1. Horizontal Tabs
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-deep-forest-green', 'text-deep-forest-green');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          tab.classList.add('border-deep-forest-green', 'text-deep-forest-green');
+
+          const targetPanel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (targetPanel) targetPanel.removeAttribute('hidden');
+        });
+      });
+
+      // 2. Map Region Selection -> Updates KPIs & Pill
+      const regionData = {
+        'Brasil': { precip: '112 mm', temp: '27,4°C', alerts: '418' },
+        'Norte': { precip: '198 mm', temp: '28,1°C', alerts: '32' },
+        'Nordeste': { precip: '38 mm', temp: '31,2°C', alerts: '184' },
+        'Centro-Oeste': { precip: '142 mm', temp: '28,9°C', alerts: '64' },
+        'Sudeste': { precip: '126 mm', temp: '25,6°C', alerts: '58' },
+        'Sul': { precip: '168 mm', temp: '22,4°C', alerts: '80' },
+      };
+
+      const polys = document.querySelectorAll('.region-poly');
+      const pillLabel = document.getElementById('selected-region-label');
+      const kpiPrecip = document.getElementById('kpi-precip');
+      const kpiTemp = document.getElementById('kpi-temp');
+      const kpiAlerts = document.getElementById('kpi-alertas');
+      let activeRegion = null;
+
+      polys.forEach((poly) => {
+        poly.addEventListener('click', () => {
+          const region = poly.getAttribute('data-region');
+          if (activeRegion === region) {
+            activeRegion = null;
+            polys.forEach((p) => p.classList.remove('is-selected'));
+            pillLabel.textContent = 'Brasil (Todas)';
+            kpiPrecip.textContent = regionData['Brasil'].precip;
+            kpiTemp.textContent = regionData['Brasil'].temp;
+            kpiAlerts.textContent = regionData['Brasil'].alerts;
+          } else {
+            activeRegion = region;
+            polys.forEach((p) => p.classList.remove('is-selected'));
+            poly.classList.add('is-selected');
+            pillLabel.textContent = region;
+            kpiPrecip.textContent = regionData[region].precip;
+            kpiTemp.textContent = regionData[region].temp;
+            kpiAlerts.textContent = regionData[region].alerts;
+          }
+        });
+      });
+
+      // 3. Collapsible Sidebar
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggle-sidebar');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+      const sidebarFilters = document.querySelector('.sidebar-filters');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-sidebar-w');
+            sidebar.classList.add('w-16');
+            sidebarLabels.forEach((el) => el.setAttribute('hidden', ''));
+            if (sidebarFilters) sidebarFilters.setAttribute('hidden', '');
+          } else {
+            sidebar.classList.remove('w-16');
+            sidebar.classList.add('w-sidebar-w');
+            sidebarLabels.forEach((el) => el.removeAttribute('hidden'));
+            if (sidebarFilters) sidebarFilters.removeAttribute('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "DataVision",
+  "description": "Plataforma brasileira de inteligência climática, hidrológica e de risco agrícola com mapas coropléticos do IBGE e análise estatística.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

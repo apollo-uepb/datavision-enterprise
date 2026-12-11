@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-forest-green: #0F3D2E;
+  --color-on-deep-forest-green: #FFFFFF;
+  --color-ticker-green: #14532D;
+  --color-on-ticker-green: #FFFFFF;
+  --color-canvas-bg: #F5F7F6;
+  --color-card-surface: #FFFFFF;
+  --color-border-subtle: #E2E8F0;
+  --color-primary-soft: #CCFBE5;
+  --color-on-primary-soft: #002116;
+  --color-primary-muted: #3B6756;
+
+  --color-success: #22C55E;
+  --color-on-success: #FFFFFF;
+  --color-success-soft: #DCFCE7;
+  --color-on-success-soft: #14532D;
+
+  --color-warning: #F59E0B;
+  --color-on-warning: #1E293B;
+  --color-warning-soft: #FEF3C7;
+  --color-on-warning-soft: #78350F;
+
+  --color-danger: #EF4444;
+  --color-on-danger: #FFFFFF;
+  --color-danger-soft: #FEE2E2;
+  --color-on-danger-soft: #7F1D1D;
+
+  --color-info: #0284C7;
+  --color-on-info: #FFFFFF;
+  --color-info-soft: #E0F2FE;
+  --color-on-info-soft: #0C4A6E;
+
+  --color-risk-low: #22C55E;
+  --color-risk-low-map: #4ADE80;
+  --color-risk-moderate: #F59E0B;
+  --color-risk-high: #EF4444;
+  --color-risk-critical: #991B1B;
+  --color-flood-critical: #1D4ED8;
+  --color-predictive-coral: #EF4444;
+
+  --color-surface-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-high: #E2E8F0;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-outline: #CBD5E1;
+
+  --font-display: var(--font-poppins), sans-serif;
+  --font-headline: var(--font-poppins), sans-serif;
+  --font-body: var(--font-pt-sans), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas-bg);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 44s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-executive-report,
+  #printable-executive-report * {
+    visibility: visible !important;
+  }
+  #printable-executive-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
